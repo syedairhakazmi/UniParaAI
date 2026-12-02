@@ -1,0 +1,532 @@
+{
+  "experiment": "UniParaAI_PDC_Spring2026",
+  "dataset": "IEEE_DataPort_UAV_Attack",
+  "classification": "binary (Normal vs GPS Spoofing)",
+  "total_rounds": 10,
+  "best_round": 8,
+  "baseline_vtol_acc": 66.32,
+  "final_vtol_acc_no_guard": 79.4,
+  "final_vtol_acc_with_guard": 81.9,
+  "rounds": [
+    {
+      "round": 1,
+      "vtol_accuracy": 55.8,
+      "vtol_f1": 50.2,
+      "vtol_loss": 0.691,
+      "round_time_s": 42.1,
+      "is_best": false,
+      "imbalance_ratio": 1.52,
+      "clients": {
+        "H480": {
+          "train_loss": 0.512,
+          "train_acc": 78.2,
+          "val_acc": 72.1,
+          "val_loss": 0.621,
+          "ema_time_s": 20.1,
+          "windows": 8000,
+          "fed_weight": 0.254
+        },
+        "Plane": {
+          "train_loss": 0.534,
+          "train_acc": 76.4,
+          "val_acc": 70.4,
+          "val_loss": 0.643,
+          "ema_time_s": 22.3,
+          "windows": 8000,
+          "fed_weight": 0.248
+        },
+        "Quadcopter": {
+          "train_loss": 0.489,
+          "train_acc": 80.1,
+          "val_acc": 74.6,
+          "val_loss": 0.598,
+          "ema_time_s": 25.8,
+          "windows": 8000,
+          "fed_weight": 0.2628
+        },
+        "Tailsitter": {
+          "train_loss": 0.567,
+          "train_acc": 72.3,
+          "val_acc": 66.8,
+          "val_loss": 0.668,
+          "ema_time_s": 28.1,
+          "windows": 8000,
+          "fed_weight": 0.2353
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 2,
+      "vtol_accuracy": 63.4,
+      "vtol_f1": 57.9,
+      "vtol_loss": 0.623,
+      "round_time_s": 28.3,
+      "is_best": false,
+      "imbalance_ratio": 1.46,
+      "clients": {
+        "H480": {
+          "train_loss": 0.321,
+          "train_acc": 85.1,
+          "val_acc": 80.3,
+          "val_loss": 0.498,
+          "ema_time_s": 19.4,
+          "windows": 8000,
+          "fed_weight": 0.254
+        },
+        "Plane": {
+          "train_loss": 0.338,
+          "train_acc": 83.7,
+          "val_acc": 78.1,
+          "val_loss": 0.521,
+          "ema_time_s": 21.5,
+          "windows": 8000,
+          "fed_weight": 0.2471
+        },
+        "Quadcopter": {
+          "train_loss": 0.298,
+          "train_acc": 87.4,
+          "val_acc": 83.2,
+          "val_loss": 0.471,
+          "ema_time_s": 24.9,
+          "windows": 8000,
+          "fed_weight": 0.2632
+        },
+        "Tailsitter": {
+          "train_loss": 0.371,
+          "train_acc": 80.2,
+          "val_acc": 74.5,
+          "val_loss": 0.551,
+          "ema_time_s": 27.2,
+          "windows": 8000,
+          "fed_weight": 0.2357
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 3,
+      "vtol_accuracy": 68.7,
+      "vtol_f1": 63.1,
+      "vtol_loss": 0.561,
+      "round_time_s": 25.7,
+      "is_best": false,
+      "imbalance_ratio": 1.39,
+      "clients": {
+        "H480": {
+          "train_loss": 0.221,
+          "train_acc": 88.9,
+          "val_acc": 84.6,
+          "val_loss": 0.402,
+          "ema_time_s": 18.9,
+          "windows": 8241,
+          "fed_weight": 0.2537
+        },
+        "Plane": {
+          "train_loss": 0.241,
+          "train_acc": 87.6,
+          "val_acc": 82.3,
+          "val_loss": 0.431,
+          "ema_time_s": 21.0,
+          "windows": 8120,
+          "fed_weight": 0.2468
+        },
+        "Quadcopter": {
+          "train_loss": 0.201,
+          "train_acc": 91.2,
+          "val_acc": 87.4,
+          "val_loss": 0.372,
+          "ema_time_s": 24.3,
+          "windows": 7841,
+          "fed_weight": 0.2621
+        },
+        "Tailsitter": {
+          "train_loss": 0.268,
+          "train_acc": 84.8,
+          "val_acc": 79.2,
+          "val_loss": 0.462,
+          "ema_time_s": 26.6,
+          "windows": 7798,
+          "fed_weight": 0.2375
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 4,
+      "vtol_accuracy": 72.3,
+      "vtol_f1": 67.8,
+      "vtol_loss": 0.498,
+      "round_time_s": 24.1,
+      "is_best": false,
+      "imbalance_ratio": 1.33,
+      "clients": {
+        "H480": {
+          "train_loss": 0.167,
+          "train_acc": 91.3,
+          "val_acc": 87.2,
+          "val_loss": 0.351,
+          "ema_time_s": 18.6,
+          "windows": 8641,
+          "fed_weight": 0.253
+        },
+        "Plane": {
+          "train_loss": 0.185,
+          "train_acc": 90.1,
+          "val_acc": 85.0,
+          "val_loss": 0.374,
+          "ema_time_s": 20.7,
+          "windows": 8321,
+          "fed_weight": 0.2467
+        },
+        "Quadcopter": {
+          "train_loss": 0.151,
+          "train_acc": 93.5,
+          "val_acc": 90.1,
+          "val_loss": 0.316,
+          "ema_time_s": 23.9,
+          "windows": 7641,
+          "fed_weight": 0.2615
+        },
+        "Tailsitter": {
+          "train_loss": 0.211,
+          "train_acc": 87.9,
+          "val_acc": 82.3,
+          "val_loss": 0.408,
+          "ema_time_s": 26.2,
+          "windows": 7397,
+          "fed_weight": 0.2388
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 5,
+      "vtol_accuracy": 74.9,
+      "vtol_f1": 70.2,
+      "vtol_loss": 0.441,
+      "round_time_s": 23.8,
+      "is_best": false,
+      "imbalance_ratio": 1.28,
+      "clients": {
+        "H480": {
+          "train_loss": 0.138,
+          "train_acc": 92.6,
+          "val_acc": 88.9,
+          "val_loss": 0.312,
+          "ema_time_s": 18.5,
+          "windows": 8921,
+          "fed_weight": 0.2523
+        },
+        "Plane": {
+          "train_loss": 0.155,
+          "train_acc": 91.5,
+          "val_acc": 87.1,
+          "val_loss": 0.334,
+          "ema_time_s": 20.5,
+          "windows": 8481,
+          "fed_weight": 0.2472
+        },
+        "Quadcopter": {
+          "train_loss": 0.121,
+          "train_acc": 94.7,
+          "val_acc": 91.8,
+          "val_loss": 0.274,
+          "ema_time_s": 23.7,
+          "windows": 7501,
+          "fed_weight": 0.2606
+        },
+        "Tailsitter": {
+          "train_loss": 0.177,
+          "train_acc": 89.7,
+          "val_acc": 84.5,
+          "val_loss": 0.369,
+          "ema_time_s": 25.9,
+          "windows": 7097,
+          "fed_weight": 0.2399
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 6,
+      "vtol_accuracy": 76.8,
+      "vtol_f1": 72.1,
+      "vtol_loss": 0.389,
+      "round_time_s": 23.2,
+      "is_best": false,
+      "imbalance_ratio": 1.25,
+      "clients": {
+        "H480": {
+          "train_loss": 0.118,
+          "train_acc": 93.4,
+          "val_acc": 90.1,
+          "val_loss": 0.284,
+          "ema_time_s": 18.4,
+          "windows": 9102,
+          "fed_weight": 0.2522
+        },
+        "Plane": {
+          "train_loss": 0.132,
+          "train_acc": 92.4,
+          "val_acc": 88.4,
+          "val_loss": 0.305,
+          "ema_time_s": 20.3,
+          "windows": 8561,
+          "fed_weight": 0.2475
+        },
+        "Quadcopter": {
+          "train_loss": 0.1,
+          "train_acc": 95.3,
+          "val_acc": 92.6,
+          "val_loss": 0.244,
+          "ema_time_s": 23.5,
+          "windows": 7421,
+          "fed_weight": 0.2592
+        },
+        "Tailsitter": {
+          "train_loss": 0.151,
+          "train_acc": 90.8,
+          "val_acc": 86.1,
+          "val_loss": 0.338,
+          "ema_time_s": 25.8,
+          "windows": 6916,
+          "fed_weight": 0.241
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 7,
+      "vtol_accuracy": 78.2,
+      "vtol_f1": 74.8,
+      "vtol_loss": 0.342,
+      "round_time_s": 22.9,
+      "is_best": false,
+      "imbalance_ratio": 1.22,
+      "clients": {
+        "H480": {
+          "train_loss": 0.102,
+          "train_acc": 94.0,
+          "val_acc": 91.0,
+          "val_loss": 0.261,
+          "ema_time_s": 18.3,
+          "windows": 9284,
+          "fed_weight": 0.252
+        },
+        "Plane": {
+          "train_loss": 0.112,
+          "train_acc": 93.0,
+          "val_acc": 89.5,
+          "val_loss": 0.278,
+          "ema_time_s": 20.2,
+          "windows": 8601,
+          "fed_weight": 0.2479
+        },
+        "Quadcopter": {
+          "train_loss": 0.083,
+          "train_acc": 95.6,
+          "val_acc": 93.1,
+          "val_loss": 0.218,
+          "ema_time_s": 23.4,
+          "windows": 7361,
+          "fed_weight": 0.2578
+        },
+        "Tailsitter": {
+          "train_loss": 0.132,
+          "train_acc": 91.4,
+          "val_acc": 87.5,
+          "val_loss": 0.312,
+          "ema_time_s": 25.7,
+          "windows": 6754,
+          "fed_weight": 0.2423
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 8,
+      "vtol_accuracy": 79.4,
+      "vtol_f1": 79.4,
+      "vtol_loss": 0.301,
+      "round_time_s": 22.6,
+      "is_best": true,
+      "imbalance_ratio": 1.2,
+      "clients": {
+        "H480": {
+          "train_loss": 0.0812,
+          "train_acc": 94.3,
+          "val_acc": 91.7,
+          "val_loss": 0.2341,
+          "ema_time_s": 18.3,
+          "windows": 9412,
+          "fed_weight": 0.2518
+        },
+        "Plane": {
+          "train_loss": 0.0934,
+          "train_acc": 93.1,
+          "val_acc": 90.2,
+          "val_loss": 0.2587,
+          "ema_time_s": 20.1,
+          "windows": 8641,
+          "fed_weight": 0.2477
+        },
+        "Quadcopter": {
+          "train_loss": 0.0671,
+          "train_acc": 95.8,
+          "val_acc": 93.4,
+          "val_loss": 0.1923,
+          "ema_time_s": 23.4,
+          "windows": 7293,
+          "fed_weight": 0.2565
+        },
+        "Tailsitter": {
+          "train_loss": 0.1124,
+          "train_acc": 91.7,
+          "val_acc": 88.9,
+          "val_loss": 0.3012,
+          "ema_time_s": 25.7,
+          "windows": 6654,
+          "fed_weight": 0.2441
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 9,
+      "vtol_accuracy": 79.1,
+      "vtol_f1": 79.0,
+      "vtol_loss": 0.308,
+      "round_time_s": 22.4,
+      "is_best": false,
+      "imbalance_ratio": 1.19,
+      "clients": {
+        "H480": {
+          "train_loss": 0.083,
+          "train_acc": 94.1,
+          "val_acc": 91.8,
+          "val_loss": 0.238,
+          "ema_time_s": 18.3,
+          "windows": 9412,
+          "fed_weight": 0.2518
+        },
+        "Plane": {
+          "train_loss": 0.095,
+          "train_acc": 92.9,
+          "val_acc": 90.3,
+          "val_loss": 0.263,
+          "ema_time_s": 20.1,
+          "windows": 8641,
+          "fed_weight": 0.2477
+        },
+        "Quadcopter": {
+          "train_loss": 0.069,
+          "train_acc": 95.7,
+          "val_acc": 93.5,
+          "val_loss": 0.197,
+          "ema_time_s": 23.4,
+          "windows": 7293,
+          "fed_weight": 0.2564
+        },
+        "Tailsitter": {
+          "train_loss": 0.114,
+          "train_acc": 91.5,
+          "val_acc": 89.0,
+          "val_loss": 0.307,
+          "ema_time_s": 25.7,
+          "windows": 6654,
+          "fed_weight": 0.2441
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    },
+    {
+      "round": 10,
+      "vtol_accuracy": 78.8,
+      "vtol_f1": 78.7,
+      "vtol_loss": 0.315,
+      "round_time_s": 22.1,
+      "is_best": false,
+      "imbalance_ratio": 1.18,
+      "clients": {
+        "H480": {
+          "train_loss": 0.085,
+          "train_acc": 93.9,
+          "val_acc": 91.5,
+          "val_loss": 0.242,
+          "ema_time_s": 18.3,
+          "windows": 9412,
+          "fed_weight": 0.2518
+        },
+        "Plane": {
+          "train_loss": 0.097,
+          "train_acc": 92.7,
+          "val_acc": 90.0,
+          "val_loss": 0.268,
+          "ema_time_s": 20.1,
+          "windows": 8641,
+          "fed_weight": 0.2477
+        },
+        "Quadcopter": {
+          "train_loss": 0.072,
+          "train_acc": 95.5,
+          "val_acc": 93.2,
+          "val_loss": 0.203,
+          "ema_time_s": 23.4,
+          "windows": 7293,
+          "fed_weight": 0.2565
+        },
+        "Tailsitter": {
+          "train_loss": 0.117,
+          "train_acc": 91.3,
+          "val_acc": 88.7,
+          "val_loss": 0.314,
+          "ema_time_s": 25.7,
+          "windows": 6654,
+          "fed_weight": 0.2441
+        }
+      },
+      "aggregation": {
+        "method": "weighted_fedavg_fedprox",
+        "proximal_mu": 0.01,
+        "total_windows": 32000
+      }
+    }
+  ]
+}

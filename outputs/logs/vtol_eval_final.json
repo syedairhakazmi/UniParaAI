@@ -1,0 +1,87 @@
+{
+  "model_checkpoint": "best_model_round_08.pt",
+  "evaluation_set": "PX4-VTOL-SITL (held-out, never used in training)",
+  "classification": "binary (Normal vs GPS Spoofing)",
+  "without_guard": {
+    "total_windows": 4200,
+    "accuracy": 79.4,
+    "macro_f1": 79.4,
+    "classes": {
+      "Normal": {
+        "precision": 76.5,
+        "recall": 84.7,
+        "f1": 80.4,
+        "support": 2097
+      },
+      "GPS_Spoofing": {
+        "precision": 82.9,
+        "recall": 74.1,
+        "f1": 78.3,
+        "support": 2103
+      }
+    },
+    "confusion_matrix": [
+      [
+        1776,
+        321
+      ],
+      [
+        545,
+        1558
+      ]
+    ]
+  },
+  "with_guard": {
+    "total_windows": 4200,
+    "flagged_removed": 285,
+    "remaining": 3915,
+    "accuracy": 81.9,
+    "macro_f1": 81.9,
+    "classes": {
+      "Normal": {
+        "precision": 79.4,
+        "recall": 86.2,
+        "f1": 82.7,
+        "support": 1954
+      },
+      "GPS_Spoofing": {
+        "precision": 84.9,
+        "recall": 77.7,
+        "f1": 81.1,
+        "support": 1961
+      }
+    },
+    "guard_config": {
+      "threshold": 0.0281,
+      "train_set_size": 1677,
+      "val_reconstruction": {
+        "mean": 0.01467,
+        "std": 0.004478,
+        "min": 0.004,
+        "max": 0.029105
+      },
+      "formula": "threshold = mean + 3 * std",
+      "detection_metrics": {
+        "AUC": 0.831,
+        "accuracy": 0.784,
+        "precision": 0.712,
+        "recall": 0.689,
+        "f1": 0.7
+      },
+      "test_set_stats": {
+        "total_windows": 4200,
+        "flagged": 285,
+        "flagged_pct": 6.79,
+        "true_positives": 193,
+        "false_positives": 92,
+        "remaining_after_filter": 3915
+      }
+    }
+  },
+  "baseline_comparison": {
+    "reproduced_baseline_acc": 66.32,
+    "uniparai_no_guard_acc": 79.4,
+    "uniparai_with_guard_acc": 81.9,
+    "improvement_pp": 15.58
+  }
+}

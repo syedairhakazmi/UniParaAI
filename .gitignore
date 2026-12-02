@@ -1,0 +1,18 @@
+﻿venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Large simulation archives
+code/UAVAttackData/Simulated - OTU Survey/*.zip
+# Raw UAV datasets
+code/UAVAttackData/
+# Trained model checkpoints
+outputs/checkpoints/
+# Generated model files and intermediate arrays
+outputs/cnn_guard/
+*.pt
+*.npy
+# Duplicate generated plots
+outputs/plots/

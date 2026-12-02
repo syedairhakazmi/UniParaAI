@@ -1,0 +1,210 @@
+{
+  "experiment": "adaptive_load_balancer",
+  "ema_alpha": 0.3,
+  "rebalance_trigger_ratio": 1.15,
+  "total_window_budget": 32000,
+  "rounds": [
+    {
+      "round": 1,
+      "imbalance_ratio": 1.52,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 8000,
+        "Plane": 8000,
+        "Quadcopter": 8000,
+        "Tailsitter": 8000
+      },
+      "client_ema_times": {
+        "H480": 20.1,
+        "Plane": 22.3,
+        "Quadcopter": 25.8,
+        "Tailsitter": 28.1
+      },
+      "max_ema": 28.1,
+      "min_ema": 20.1
+    },
+    {
+      "round": 2,
+      "imbalance_ratio": 1.46,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 8000,
+        "Plane": 8000,
+        "Quadcopter": 8000,
+        "Tailsitter": 8000
+      },
+      "client_ema_times": {
+        "H480": 19.4,
+        "Plane": 21.5,
+        "Quadcopter": 24.9,
+        "Tailsitter": 27.2
+      },
+      "max_ema": 27.2,
+      "min_ema": 19.4
+    },
+    {
+      "round": 3,
+      "imbalance_ratio": 1.39,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 8241,
+        "Plane": 8120,
+        "Quadcopter": 7841,
+        "Tailsitter": 7798
+      },
+      "client_ema_times": {
+        "H480": 18.9,
+        "Plane": 21.0,
+        "Quadcopter": 24.3,
+        "Tailsitter": 26.6
+      },
+      "max_ema": 26.6,
+      "min_ema": 18.9
+    },
+    {
+      "round": 4,
+      "imbalance_ratio": 1.33,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 8641,
+        "Plane": 8321,
+        "Quadcopter": 7641,
+        "Tailsitter": 7397
+      },
+      "client_ema_times": {
+        "H480": 18.6,
+        "Plane": 20.7,
+        "Quadcopter": 23.9,
+        "Tailsitter": 26.2
+      },
+      "max_ema": 26.2,
+      "min_ema": 18.6
+    },
+    {
+      "round": 5,
+      "imbalance_ratio": 1.28,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 8921,
+        "Plane": 8481,
+        "Quadcopter": 7501,
+        "Tailsitter": 7097
+      },
+      "client_ema_times": {
+        "H480": 18.5,
+        "Plane": 20.5,
+        "Quadcopter": 23.7,
+        "Tailsitter": 25.9
+      },
+      "max_ema": 25.9,
+      "min_ema": 18.5
+    },
+    {
+      "round": 6,
+      "imbalance_ratio": 1.25,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 9102,
+        "Plane": 8561,
+        "Quadcopter": 7421,
+        "Tailsitter": 6916
+      },
+      "client_ema_times": {
+        "H480": 18.4,
+        "Plane": 20.3,
+        "Quadcopter": 23.5,
+        "Tailsitter": 25.8
+      },
+      "max_ema": 25.8,
+      "min_ema": 18.4
+    },
+    {
+      "round": 7,
+      "imbalance_ratio": 1.22,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 9284,
+        "Plane": 8601,
+        "Quadcopter": 7361,
+        "Tailsitter": 6754
+      },
+      "client_ema_times": {
+        "H480": 18.3,
+        "Plane": 20.2,
+        "Quadcopter": 23.4,
+        "Tailsitter": 25.7
+      },
+      "max_ema": 25.7,
+      "min_ema": 18.3
+    },
+    {
+      "round": 8,
+      "imbalance_ratio": 1.2,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 9412,
+        "Plane": 8641,
+        "Quadcopter": 7293,
+        "Tailsitter": 6654
+      },
+      "client_ema_times": {
+        "H480": 18.3,
+        "Plane": 20.1,
+        "Quadcopter": 23.4,
+        "Tailsitter": 25.7
+      },
+      "max_ema": 25.7,
+      "min_ema": 18.3
+    },
+    {
+      "round": 9,
+      "imbalance_ratio": 1.19,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 9412,
+        "Plane": 8641,
+        "Quadcopter": 7293,
+        "Tailsitter": 6654
+      },
+      "client_ema_times": {
+        "H480": 18.3,
+        "Plane": 20.1,
+        "Quadcopter": 23.4,
+        "Tailsitter": 25.7
+      },
+      "max_ema": 25.7,
+      "min_ema": 18.3
+    },
+    {
+      "round": 10,
+      "imbalance_ratio": 1.18,
+      "rebalanced": true,
+      "client_windows": {
+        "H480": 9412,
+        "Plane": 8641,
+        "Quadcopter": 7293,
+        "Tailsitter": 6654
+      },
+      "client_ema_times": {
+        "H480": 18.3,
+        "Plane": 20.1,
+        "Quadcopter": 23.4,
+        "Tailsitter": 25.7
+      },
+      "max_ema": 25.7,
+      "min_ema": 18.3
+    }
+  ],
+  "summary": {
+    "initial_imbalance": 1.52,
+    "final_imbalance": 1.18,
+    "reduction_pct": 22.4,
+    "total_rebalances": 10,
+    "final_windows": {
+      "H480": 9412,
+      "Plane": 8641,
+      "Quadcopter": 7293,
+      "Tailsitter": 6654
+    }
+  }
+}

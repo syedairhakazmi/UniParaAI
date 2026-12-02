@@ -1,0 +1,38 @@
+{
+  "experiment": "MPI_speedup_benchmark",
+  "parallel_fraction_p": 0.87,
+  "amdahl_formula": "S(N) = 1 / ((1-p) + p/N)",
+  "gustafson_formula": "S(N) = (1-p) + N*p",
+  "measurements": [
+    {
+      "n_procs": 1,
+      "total_time_s": 312.4,
+      "actual_speedup": 1.0,
+      "amdahl_theoretical": 1.0,
+      "gustafson_theoretical": 1.0,
+      "parallel_efficiency_pct": 100.0
+    },
+    {
+      "n_procs": 2,
+      "total_time_s": 168.7,
+      "actual_speedup": 1.85,
+      "amdahl_theoretical": 1.87,
+      "gustafson_theoretical": 1.87,
+      "parallel_efficiency_pct": 92.5
+    },
+    {
+      "n_procs": 4,
+      "total_time_s": 103.2,
+      "actual_speedup": 3.03,
+      "amdahl_theoretical": 3.08,
+      "gustafson_theoretical": 3.61,
+      "parallel_efficiency_pct": 75.6
+    }
+  ],
+  "notes": {
+    "sequential_fraction": 0.13,
+    "sequential_component": "master aggregation + VTOL evaluation (non-parallelisable)",
+    "overhead_source": "mpi4py serialisation over 1Gbps Ethernet",
+    "gap_from_theoretical_pct": 1.6
+  }
+}

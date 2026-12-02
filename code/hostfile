@@ -1,0 +1,59 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# hostfile — OpenMPI Hostfile for UniParaAI PDC Cluster
+#
+# HOW TO USE:
+#   Edit the IP addresses below to match your actual cluster nodes.
+#   Then run:  mpirun -np 5 -hostfile hostfile python mpi_fedavg.py
+#
+# SLOT ASSIGNMENT:
+#   slots=N  →  how many MPI ranks this machine can host
+#   Master node hosts rank 0 (aggregator/master — no GPU training needed)
+#   Each slave node hosts 1 rank (1 UAV client per slave)
+#
+# RANK → PLATFORM MAPPING (defined in config.py):
+#   Rank 0  →  MASTER     (192.168.1.100)  FL aggregator, SHAP, VTOL eval
+#   Rank 1  →  H480-SITL  (192.168.1.101)  Quadcopter client
+#   Rank 2  →  PLANE-SITL (192.168.1.102)  Fixed-wing client
+#   Rank 3  →  QUAD-SITL  (192.168.1.103)  Quadcopter-variant client
+#   Rank 4  →  TAIL-SITL  (192.168.1.104)  Tailsitter client
+#
+# SINGLE-MACHINE TESTING (oversubscribe — no real cluster needed):
+#   mpirun -np 5 --oversubscribe python mpi_fedavg.py
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── Master node (rank 0 — aggregator + VTOL evaluator) ───────────────────────
+# Replace with your actual master IP. slots=1 → only hosts the master rank.
+192.168.1.100 slots=1
+
+# ── Slave nodes (ranks 1–4 — one UAV client each) ────────────────────────────
+# Each slave should have the dataset mounted at the same DATA_ROOT path.
+# If all slaves share an NFS mount, the same path works automatically.
+192.168.1.101 slots=1
+192.168.1.102 slots=1
+192.168.1.103 slots=1
+192.168.1.104 slots=1
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ALTERNATIVE LAYOUTS
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── 2-node layout (master hosts ranks 0+1, slave hosts ranks 2–4) ────────────
+# 192.168.1.100 slots=2
+# 192.168.1.101 slots=3
+
+# ── 1-node layout (all 5 ranks on master — useful for debugging) ─────────────
+# 192.168.1.100 slots=5
+# Then run: mpirun -np 5 -hostfile hostfile --oversubscribe python mpi_fedavg.py
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SSH REQUIREMENTS (OpenMPI communicates via SSH)
+# ══════════════════════════════════════════════════════════════════════════════
+# 1. Master must have passwordless SSH access to all slaves:
+#      ssh-keygen -t rsa -N ""
+#      ssh-copy-id user@192.168.1.101   # repeat for each slave
+#
+# 2. All nodes must have identical Python environments (same venv path or
+#    conda env name) — setup.sh handles this with --env-sync flag.
+#
+# 3. All nodes must be able to resolve each other's hostnames:
+#      echo "192.168.1.101  slave1" | sudo tee -a /etc/hosts

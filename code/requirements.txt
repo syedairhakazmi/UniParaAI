@@ -1,0 +1,36 @@
+# ══════════════════════════════════════════════════════════════════
+# UniParaAI — PDC Project Requirements
+# Python >= 3.9  |  Ubuntu 20.04/22.04  |  Master + Slave nodes
+# Install: pip install -r requirements.txt --break-system-packages
+# ══════════════════════════════════════════════════════════════════
+
+# ── Deep Learning ─────────────────────────────────────────────────
+# CPU-only:  torch==2.2.2  (default below)
+# GPU/CUDA:  pip install torch==2.2.2+cu118 --index-url https://download.pytorch.org/whl/cu118
+torch==2.2.2
+torchvision==0.17.2
+
+# ── MPI (MUST have system OpenMPI installed first — see setup.sh) ─
+mpi4py==3.1.6
+
+# ── Data & Numerics ───────────────────────────────────────────────
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.4.2
+
+# ── Model Explainability (SHAP analysis on master) ────────────────
+shap==0.45.1
+
+# ── Visualization ─────────────────────────────────────────────────
+matplotlib==3.9.0
+seaborn==0.13.2
+
+# ── Monitoring & Utilities ────────────────────────────────────────
+psutil==5.9.8          # per-node CPU/memory monitoring in load balancer
+tqdm==4.66.4           # progress bars during data loading
+tabulate==0.9.0        # clean table output in speedup_analysis.py
+colorlog==6.8.2        # coloured MPI rank log output
+
+# ── Dev / Debug (optional but useful on cluster) ──────────────────
+ipython==8.24.0        # interactive debugging on head node
